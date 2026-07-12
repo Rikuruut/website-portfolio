@@ -22,6 +22,11 @@
     border-radius: 16px;
     padding: 24px;
     margin-bottom: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
 }
 .work-card-main {
     background: #f0f2fb;
@@ -40,10 +45,20 @@
     margin-bottom: 16px;
     background: #4a5fc1;
     color: #ffffff;
+    animation: work-badge-breathe 2.5s ease-in-out infinite;
+}
+@keyframes work-badge-breathe {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
 }
 .work-badge-sub {
     background: #d9d9d9;
     color: #707070;
+    animation: none;
 }
 .work-body {
     display: flex;

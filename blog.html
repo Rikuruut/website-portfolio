@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ブログ | Ranbit開発ブログ</title>
+    <meta name="description" content="Ranbitの開発記録を週報形式で紹介するブログページ">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/blog.css">
+    <script src="js/script.js" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body class="subpage">
+    <header id="header">
+        <h1 class="logo"><a href="index.html">R.H.</a></h1>
+        <div class="hambuger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <nav class="navi">
+            <ul class="menu">
+                <li><a href="index.html">トップ</a></li>
+                <li><a href="profile.html">プロフィール</a></li>
+                <li><a href="works.html">成果物</a></li>
+                <li><a href="blog.html">ブログ</a></li>
+                <li><a href="contact.html">お問い合わせ</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="page-title">
+            <h2>Blog</h2>
+            <p>Ranbit開発ブログ</p>
+        </section>
+
+        <div class="blog-layout">
+        <section class="blog-list" aria-label="Ranbit開発週報">
+            <article class="blog-card" id="clock-fairy">
+                <img class="blog-thumbnail" src="img/blog-post2.png" alt="時計の妖精、誕生の記事サムネイル">
+                <div class="blog-card-body">
+                <time class="blog-date" datetime="2026-07-07">2026年7月7日〜7月13日</time>
+                <h3>時計の妖精、誕生</h3>
+                <p>新Ranbitに、旧版にはいなかった新しいキャラクターを追加した週。名前は「時計の妖精」——その名の通り、時計そのものが妖精になったキャラクターで、タイマー画面に登場する。うさぎが世界観の顔なら、この妖精はタイマー機能の顔、という役割分担。React Native/Expoでの実装は、思ったよりすんなり進んで、画面に妖精が動いて出てきたときはテンションが上がった。</p>
+                </div>
+            </article>
+
+            <article class="blog-card" id="old-ranbit">
+                <img class="blog-thumbnail" src="img/blog-post1.png" alt="旧Ranbitを見つめ直すの記事サムネイル">
+                <div class="blog-card-body">
+                <time class="blog-date" datetime="2026-06-30">2026年6月30日〜7月6日</time>
+                <h3>旧Ranbitを見つめ直す</h3>
+                <p>アプリコンテストに出したRanbitを、あらためて触り直してみた週。動くことは動くけど、「また使いたくなる」までは正直遠いなと感じた。UIの整理、継続したくなる仕組み、世界観づくり——課題は分かってたけど、直そうとすると全部つながってて、結局作り直すのが一番早いという結論に。ここから新Ranbitの方向性を固め始めた。</p>
+                </div>
+            </article>
+        </section>
+
+        <aside class="blog-sidebar" aria-label="最新記事">
+            <h2>最新記事</h2>
+            <ul>
+                <li><a href="#clock-fairy">時計の妖精、誕生</a></li>
+                <li><a href="#old-ranbit">旧Ranbitを見つめ直す</a></li>
+            </ul>
+        </aside>
+        </div>
+    </main>
+
+    <footer id="footer">
+        <ul class="footer-menu">
+            <li><a href="index.html">トップ</a></li>
+            <li><a href="profile.html">プロフィール</a></li>
+            <li><a href="works.html">成果物</a></li>
+            <li><a href="blog.html">ブログ</a></li>
+            <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+        <p>&copy; 2026 Riku Hidaka</p>
+    </footer>
+</body>
+
+</html>

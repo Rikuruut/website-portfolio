@@ -1,0 +1,118 @@
+@charset "UTF-8";
+
+.blog-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    align-items: start;
+    gap: 28px;
+    margin-bottom: 40px;
+}
+.blog-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.blog-card {
+    display: flex;
+    gap: 24px;
+    padding: 24px;
+    border: 1px solid #d7dcf4;
+    border-radius: 16px;
+    background: #f7f8ff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.blog-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+.blog-thumbnail {
+    flex: 0 0 180px;
+    width: 180px;
+    height: 135px;
+    border-radius: 12px;
+    object-fit: cover;
+    background: #e2e6fb;
+}
+.blog-card-body {
+    flex: 1;
+    min-width: 0;
+}
+.blog-date {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #e2e6fb;
+    color: #4a5fc1;
+    font-size: 13px;
+    font-weight: bold;
+}
+.blog-card h3 {
+    margin: 0 0 14px;
+    color: #4a5fc1;
+    font-size: 22px;
+}
+.blog-card p {
+    margin: 0;
+    line-height: 1.9;
+}
+.blog-sidebar {
+    position: sticky;
+    top: 104px;
+    padding: 20px;
+    border: 1px solid #d7dcf4;
+    border-radius: 16px;
+    background: #f7f8ff;
+}
+.blog-sidebar h2 {
+    margin: 0 0 14px;
+    color: #4a5fc1;
+    font-size: 18px;
+}
+.blog-sidebar ul {
+    margin: 0;
+    padding-left: 0;
+    list-style: none;
+}
+.blog-sidebar li + li {
+    margin-top: 12px;
+}
+.blog-sidebar a {
+    color: #4a5fc1;
+    font-size: 14px;
+    font-weight: bold;
+    line-height: 1.5;
+    text-decoration: none;
+}
+.blog-sidebar a:hover {
+    text-decoration: underline;
+}
+
+@media screen and (max-width: 767px) {
+    .blog-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+    .blog-list {
+        gap: 16px;
+        width: 100%;
+    }
+    .blog-card {
+        flex-direction: column;
+        padding: 20px;
+    }
+    .blog-thumbnail {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
+    .blog-card h3 {
+        font-size: 20px;
+    }
+    .blog-sidebar {
+        position: static;
+        width: 100%;
+    }
+}

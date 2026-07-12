@@ -72,10 +72,28 @@ input[type="reset"]:not(:disabled):hover,
     margin-left: 40px;
     font-size: 17px;
 }
-#header .navi li a {
+#header .navi .menu li a {
+    position: relative;
+    display: inline-block;
     color: #4a5fc1;
     text-decoration: none;
     font-weight: bold;
+    transition: opacity 0.3s;
+}
+#header .navi .menu li a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -4px;
+    left: 0;
+    height: 2px;
+    background: #4a5fc1;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+#header .navi .menu li a:hover::after {
+    transform: scaleX(1);
 }
 .hambuger {
     display: none;
@@ -91,6 +109,11 @@ input[type="reset"]:not(:disabled):hover,
     color: #ffffff;
     text-decoration: none;
     border-radius: 6px;
+    transition: opacity 0.3s, transform 0.3s ease, box-shadow 0.3s ease;
+}
+.btn:hover {
+    transform: scale(1.03);
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22);
 }
 .btn-sub {
     background: #ffffff;
@@ -186,19 +209,35 @@ input[type="reset"]:not(:disabled):hover,
     }
     .hambuger {
         display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 6px;
         width: 30px;
         height: 30px;
+        position: relative;
         cursor: pointer;
     }
     .hambuger span {
-        display: block;
+        position: absolute;
+        top: 50%;
+        left: 0;
         width: 100%;
         height: 3px;
         background: #4a5fc1;
         border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+    .hambuger span:nth-child(1) {
+        transform: translateY(-9px);
+    }
+    .hambuger span:nth-child(3) {
+        transform: translateY(9px);
+    }
+    #header:has(.navi.open) .hambuger span:nth-child(1) {
+        transform: rotate(45deg);
+    }
+    #header:has(.navi.open) .hambuger span:nth-child(2) {
+        opacity: 0;
+    }
+    #header:has(.navi.open) .hambuger span:nth-child(3) {
+        transform: rotate(-45deg);
     }
     .subpage main {
         padding: 30px 16px;
