@@ -3,16 +3,16 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Profile｜日高陸</title>
-    <meta name="description" content="日高陸のプロフィール" />
+    <title>Works｜日髙陸</title>
+    <meta name="description" content="日髙陸が制作したアプリ「Ranbit」と3Dプリンター作品の紹介" />
     <meta property="og:title" content="日髙陸の制作物紹介" />
     <meta property="og:description" content="アプリ「Ranbit」など、日髙陸が制作したアプリの紹介ページ" />
-    <meta property="og:image" content="https://rikuruut.github.io/website-kadai-07-07/img/mainvisual.jpeg" />
-    <meta property="og:url" content="https://rikuruut.github.io/website-kadai-07-07/works.html" />
+    <meta property="og:image" content="https://rikuruut.github.io/website-portfolio/img/mainvisual.jpeg" />
+    <meta property="og:url" content="https://rikuruut.github.io/website-portfolio/works.html" />
     <meta property="og:type" content="website" />
     <script src="js/script.js" defer></script>
     <link
-      href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Quicksand:wght@700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/base.css" />
@@ -32,6 +32,7 @@
           <li><a href="index.html">トップ</a></li>
           <li><a href="profile.html">プロフィール</a></li>
           <li><a href="works.html">成果物</a></li>
+          <li><a href="growth.html">夏の取り組み</a></li>
           <li><a href="blog.html">ブログ</a></li>
           <li><a href="contact.html">お問い合わせ</a></li>
         </ul>
@@ -186,6 +187,57 @@
         </table>
       </section>
 
+      <!-- 3Dプリンター作品 -->
+      <section class="maker" id="maker" aria-labelledby="maker-title">
+        <h3 id="maker-title">3Dプリンター作品</h3>
+        <p class="maker-lead">
+          夏休みに3Dプリンター（Bambu Lab A1 mini）を購入して、ものづくりを始めました。
+          データの向きやサポートを調整しながら、作品ごとに色や素材を選んで出力しています。
+        </p>
+        <!-- 写真は img フォルダに入れて src を差し替える -->
+        <div class="maker-grid">
+          <article class="maker-card">
+            <div class="maker-photo">
+              <img src="img/3d-army-men.jpg" alt="緑色で出力したグリーンアーミーメンのフィギュア" loading="lazy" />
+            </div>
+            <div class="maker-body">
+              <h4>グリーンアーミーメン</h4>
+              <p>おもちゃの兵隊でおなじみのグリーンアーミーメンを、手のひらサイズで出力しました。ヘルメットや服のしわまで再現できて、細かい形もきれいに出せることが分かった作品です。</p>
+              <ul class="maker-tags">
+                <li>フィギュア</li>
+                <li>メタリックグリーン</li>
+              </ul>
+            </div>
+          </article>
+          <article class="maker-card">
+            <div class="maker-photo">
+              <img src="img/3d-combat-knife-v2.jpg" alt="青い刃と黒いグリップのSF風コンバットナイフ" loading="lazy" />
+            </div>
+            <div class="maker-body">
+              <h4>SF風コンバットナイフ</h4>
+              <p>ゲームに出てきそうなSF風のナイフ。刃は光沢のある青、グリップは黒で出力して組み合わせ、色の対比でメカっぽさを出しました。</p>
+              <ul class="maker-tags">
+                <li>小物・プロップ</li>
+                <li>2色の組み合わせ</li>
+              </ul>
+            </div>
+          </article>
+          <article class="maker-card">
+            <div class="maker-photo">
+              <img src="img/3d-mosasaurus.jpg" alt="グレーで出力したモササウルスのフィギュア" loading="lazy" />
+            </div>
+            <div class="maker-body">
+              <h4>モササウルス</h4>
+              <p>海の古代生物モササウルスのフィギュア。体を大きくくねらせた形で、宙に浮く部分が多かったので、サポートの付け方を工夫して出力しました。</p>
+              <ul class="maker-tags">
+                <li>フィギュア</li>
+                <li>グレー</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
       <!-- 次への導線 -->
       <section class="links">
         <a href="profile.html" class="btn btn-sub">プロフィールへ戻る →</a>
@@ -198,9 +250,11 @@
         <li><a href="index.html">トップ</a></li>
         <li><a href="profile.html">プロフィール</a></li>
         <li><a href="works.html">成果物</a></li>
+        <li><a href="growth.html">夏の取り組み</a></li>
         <li><a href="blog.html">ブログ</a></li>
         <li><a href="contact.html">お問い合わせ</a></li>
       </ul>
+      <p class="footer-save">― SAVE COMPLETE ―</p>
       <p>&copy; 2026 Riku Hidaka</p>
     </footer>
   </body>

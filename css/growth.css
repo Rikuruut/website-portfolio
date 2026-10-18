@@ -1,0 +1,544 @@
+@charset "UTF-8";
+
+/*--------------------------
+夏の取り組み（growth.html）
+---------------------------*/
+.growth-lead {
+    text-align: center;
+    line-height: 1.9;
+    margin-bottom: 50px;
+}
+.growth-lead p {
+    margin: 0;
+}
+
+/* セクション見出し（アイコン＋文字） */
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 20px;
+    font-size: 22px;
+    color: #4a5fc1;
+}
+.section-title .material-icons {
+    font-size: 26px;
+}
+
+/*--------------------------
+夏休みの目標カード
+---------------------------*/
+.goals {
+    margin-bottom: 60px;
+}
+.goal-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.goal-card {
+    /* 2列並び：gap分を引いた半分の幅 */
+    flex: 1 1 calc(50% - 10px);
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    border-radius: 16px;
+    border: 1px solid #e0e0e0;
+    border-top: 5px solid var(--goal-color);
+    background: linear-gradient(160deg, #ffffff 40%, var(--goal-bg));
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.goal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+/* カードごとのテーマカラー */
+.goal-exam  { --goal-color: #4a5fc1; --goal-bg: #e8eaf6; }
+.goal-web   { --goal-color: #1e88e5; --goal-bg: #e3f2fd; }
+.goal-ctf   { --goal-color: #2e7d32; --goal-bg: #e8f5e9; }
+.goal-maker { --goal-color: #ef6c00; --goal-bg: #fff3e0; }
+
+.goal-head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+/* .material-icons より優先させるため .goal-card を付けて詳細度を上げる */
+.goal-card .goal-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--goal-bg);
+    color: var(--goal-color);
+    font-size: 26px;
+}
+.goal-category {
+    margin: 0 0 2px;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 0.08em;
+    color: var(--goal-color);
+}
+.goal-head h4 {
+    margin: 0;
+    font-size: 17px;
+    color: #333333;
+}
+.goal-text {
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 試験日程 */
+.exam-schedule {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.exam-schedule li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #d9ddf2;
+    border-radius: 10px;
+    font-size: 14px;
+}
+.exam-label {
+    flex-shrink: 0;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #4a5fc1;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+}
+.exam-schedule time {
+    color: #333333;
+    font-weight: bold;
+}
+.exam-countdown {
+    margin-left: auto;
+    font-size: 13px;
+    font-weight: bold;
+    color: #4a5fc1;
+}
+.goal-method {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: auto 0 0;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.goal-method .material-icons {
+    font-size: 18px;
+    color: #4a5fc1;
+}
+
+/* 復習した技術タグ */
+.goal-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+}
+.goal-tags li {
+    padding: 4px 12px;
+    border: 1px solid var(--goal-color);
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--goal-color);
+    font-size: 13px;
+}
+
+/* CTFの解いた手順 */
+.ctf-steps {
+    margin: auto 0 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+.ctf-steps li {
+    position: relative;
+    padding: 6px 0 6px 34px;
+    font-size: 13px;
+    counter-increment: step;
+}
+.ctf-steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--goal-color);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+}
+/* 手順をつなぐ縦線 */
+.ctf-steps li:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    top: calc(50% + 11px);
+    width: 2px;
+    height: calc(100% - 22px);
+    background: #c8e6c9;
+}
+
+.goal-link {
+    margin-top: auto;
+    align-self: flex-start;
+    color: var(--goal-color);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/*--------------------------
+成長ログ
+---------------------------*/
+.growth-log {
+    margin-bottom: 50px;
+}
+.log-note {
+    margin: -8px 0 24px;
+    font-size: 14px;
+}
+.log-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    /* 左側のタイムライン線 */
+    position: relative;
+    padding-left: 28px;
+}
+.log-list::before {
+    content: "";
+    position: absolute;
+    left: 7px;
+    top: 8px;
+    bottom: 8px;
+    width: 2px;
+    background: #d9ddf2;
+}
+.log-card {
+    position: relative;
+    padding: 20px 24px;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 14px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+/* タイムライン上の丸 */
+.log-card::before {
+    content: "";
+    position: absolute;
+    left: -27px;
+    top: 24px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid #4a5fc1;
+}
+.log-card:hover {
+    transform: translateX(4px);
+    border-color: #c5cae9;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+.log-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.log-meta time {
+    font-size: 13px;
+    font-weight: bold;
+    color: #4a5fc1;
+    font-family: 'Quicksand', sans-serif;
+}
+.log-tag {
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #f0f2fb;
+    color: #4a5fc1;
+    font-size: 12px;
+}
+.log-card h4 {
+    margin: 0 0 14px;
+    font-size: 17px;
+    color: #333333;
+}
+.log-detail {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.log-row {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--row-bg);
+}
+.log-done   { --row-bg: #eef1fb; --row-color: #4a5fc1; }
+.log-notice { --row-bg: #fff8e7; --row-color: #b26a00; }
+.log-next   { --row-bg: #edf7ee; --row-color: #2e7d32; }
+.log-row dt {
+    flex-shrink: 0;
+    width: 6.5em;
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--row-color);
+}
+.log-row dd {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/*--------------------------
+スマートフォン
+---------------------------*/
+@media screen and (max-width: 767px) {
+    .growth-lead {
+        text-align: left;
+        margin-bottom: 36px;
+    }
+    .growth-lead br {
+        display: none;
+    }
+    .goal-card {
+        flex-basis: 100%;
+        padding: 20px;
+    }
+    .exam-schedule li {
+        flex-wrap: wrap;
+        gap: 6px 10px;
+    }
+    .log-list {
+        padding-left: 22px;
+    }
+    .log-card {
+        padding: 16px;
+    }
+    .log-card::before {
+        left: -21px;
+    }
+    .log-list::before {
+        left: 4px;
+    }
+    .log-row {
+        flex-direction: column;
+        gap: 2px;
+    }
+    .log-row dt {
+        width: auto;
+    }
+}
+
+/*--------------------------
+ゲーム風パーツ
+---------------------------*/
+/* 見出し：英語＋小さな日本語 */
+.section-title {
+    font-family: 'DotGothic16', sans-serif;
+    letter-spacing: 0.06em;
+}
+.section-title small {
+    margin-left: 6px;
+    font-family: sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    color: #707070;
+    letter-spacing: 0;
+}
+
+/* 実績（トロフィー） */
+.achievements {
+    margin-bottom: 60px;
+}
+.achievement-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+.achievement-head h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: normal;
+}
+.achievement-head h3 span {
+    margin-left: 8px;
+    font-size: 14px;
+    color: #c5cae9;
+}
+.achievement-count {
+    margin: 0;
+    font-size: 15px;
+    color: #ffd54f;
+}
+.achievement-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.achievement {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    border-radius: 8px;
+    transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+}
+.achievement .achievement-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    font-size: 22px;
+}
+.achievement-name {
+    margin: 0;
+    font-size: 15px;
+}
+.achievement-desc {
+    margin: 2px 0 0;
+    font-size: 12px;
+    color: #c5cae9;
+}
+/* 解除済み：金色に光る */
+.achievement.is-unlocked {
+    background: rgba(255, 213, 79, 0.08);
+    border-color: rgba(255, 213, 79, 0.55);
+}
+.achievement.is-unlocked .achievement-icon {
+    background: linear-gradient(145deg, #ffe082, #ffb300);
+    color: #5d4000;
+    animation: trophy-glow 2.4s ease-in-out infinite;
+}
+@keyframes trophy-glow {
+    0%, 100% { box-shadow: 0 0 0 rgba(255, 213, 79, 0); }
+    50%      { box-shadow: 0 0 14px rgba(255, 213, 79, 0.7); }
+}
+.achievement.is-unlocked:hover {
+    transform: translateY(-3px);
+    background: rgba(255, 213, 79, 0.16);
+}
+/* 未解除：グレーアウト */
+.achievement.is-locked {
+    border-style: dashed;
+    opacity: 0.6;
+}
+.achievement.is-locked .achievement-icon {
+    background: rgba(255, 255, 255, 0.1);
+    color: #9fa8da;
+}
+
+/* クエストの番号と進行状況 */
+.quest-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-family: 'DotGothic16', sans-serif;
+}
+.quest-no {
+    font-size: 13px;
+    color: var(--goal-color);
+    letter-spacing: 0.08em;
+}
+.quest-status {
+    padding: 3px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+}
+.quest-status.is-clear {
+    background: #ffd54f;
+    color: #5d4000;
+    animation: clear-pop 0.6s ease-out both;
+}
+.quest-status.is-challenge {
+    background: #4a5fc1;
+    color: #ffffff;
+}
+.quest-status.is-progress {
+    background: #ef6c00;
+    color: #ffffff;
+}
+@keyframes clear-pop {
+    0%   { transform: scale(0.6); opacity: 0; }
+    70%  { transform: scale(1.15); opacity: 1; }
+    100% { transform: scale(1); }
+}
+
+/* 成長ログの項目名：ゲーム風の名前＋元の言葉 */
+.log-row dt {
+    font-family: 'DotGothic16', sans-serif;
+    font-weight: normal;
+}
+.log-row dt small {
+    display: block;
+    font-family: sans-serif;
+    font-size: 11px;
+    font-weight: normal;
+    color: #707070;
+}
+
+@media screen and (max-width: 767px) {
+    .achievement-list {
+        grid-template-columns: 1fr 1fr;
+    }
+    .rpg-window {
+        padding: 20px 16px;
+    }
+    .log-row dt small {
+        display: inline;
+        margin-left: 6px;
+    }
+}
+@media screen and (max-width: 480px) {
+    .achievement-list {
+        grid-template-columns: 1fr;
+    }
+    .section-title small {
+        display: block;
+        margin: 2px 0 0;
+    }
+    .section-title {
+        flex-wrap: wrap;
+    }
+}

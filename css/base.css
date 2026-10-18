@@ -80,20 +80,34 @@ input[type="reset"]:not(:disabled):hover,
     font-weight: bold;
     transition: opacity 0.3s;
 }
-#header .navi .menu li a::after {
-    content: "";
+/* ホバー・表示中のページで、ゲームの選択カーソル「▶」を出す */
+#header .navi .menu li a::before {
+    content: "▶";
     position: absolute;
-    right: 0;
-    bottom: -4px;
-    left: 0;
-    height: 2px;
-    background: #4a5fc1;
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
+    left: -16px;
+    top: 50%;
+    font-size: 11px;
+    opacity: 0;
+    transform: translate(-6px, -50%);
+    transition: opacity 0.2s ease, transform 0.2s ease;
 }
-#header .navi .menu li a:hover::after {
-    transform: scaleX(1);
+#header .navi .menu li a:hover::before,
+#header .navi .menu li a.is-current::before {
+    opacity: 1;
+    transform: translate(0, -50%);
+}
+#header .navi .menu li a:hover {
+    opacity: 1;
+}
+/* カーソルが点滅するのは今いるページだけ */
+#header .navi .menu li a.is-current::before {
+    animation: cursor-blink 1s steps(2, start) infinite;
+}
+#header .navi .menu li a:hover::before {
+    animation: none;
+}
+@keyframes cursor-blink {
+    to { visibility: hidden; }
 }
 .hambuger {
     display: none;
@@ -135,8 +149,11 @@ input[type="reset"]:not(:disabled):hover,
 }
 .page-title h2 {
     margin: 0;
-    font-size: 32px;
+    font-size: 34px;
+    font-weight: normal;
     color: #4a5fc1;
+    font-family: 'DotGothic16', sans-serif;
+    letter-spacing: 0.08em;
 }
 .page-title p {
     margin: 4px 0 0;
@@ -146,6 +163,22 @@ input[type="reset"]:not(:disabled):hover,
     display: flex;
     justify-content: center;
     gap: 16px;
+}
+
+/*--------------------------
+RPGウィンドウ（ゲーム風パーツの共通枠）
+---------------------------*/
+.rpg-window {
+    position: relative;
+    padding: 24px 28px;
+    background: linear-gradient(180deg, #1c2459, #141a40);
+    color: #ffffff;
+    border: 3px solid #ffffff;
+    border-radius: 10px;
+    /* 外側にもう1本線を出して、ゲームのウィンドウ枠っぽくする */
+    box-shadow: 0 0 0 3px #1c2459, 0 10px 24px rgba(20, 26, 64, 0.25);
+    font-family: 'DotGothic16', sans-serif;
+    letter-spacing: 0.04em;
 }
 
 /*--------------------------
@@ -169,6 +202,21 @@ input[type="reset"]:not(:disabled):hover,
 .footer-menu a {
     color: #4a5fc1;
     text-decoration: none;
+}
+.footer-save {
+    margin: 0 0 6px;
+    font-family: 'DotGothic16', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.15em;
+    color: #9fa8da;
+}
+
+/* タブレット幅：ナビ6項目が1行に収まるように詰める */
+@media screen and (min-width: 768px) and (max-width: 1080px) {
+    #header .navi .menu li {
+        margin-left: 22px;
+        font-size: 15px;
+    }
 }
 
 @media screen and (max-width: 767px) {
@@ -206,6 +254,9 @@ input[type="reset"]:not(:disabled):hover,
     #header .navi .menu a {
         display: block;
         width: 100%;
+    }
+    #header .navi .menu li a::before {
+        left: -14px;
     }
     .hambuger {
         display: flex;

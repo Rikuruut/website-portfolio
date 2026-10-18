@@ -228,6 +228,25 @@
 .compare-table tbody tr:hover {
     background: #f7f7f7;
 }
+.maker-photo img {
+    /* （既存の指定に追加）縦長の写真は上を基準に切り抜く（頭やしっぽが切れないように） */
+    object-position: center top;
+}
+
+.maker-photo {
+    /* 縦長の写真がほぼ丸ごと入るように、少し縦長の枠にする */
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #fff3e0;
+}
+.maker-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.4s ease;
+}
 
 @media screen and (max-width: 767px) {
     .work-card {
@@ -266,5 +285,93 @@
     .compare-table th,
     .compare-table td {
         padding: 10px 12px;
+    }
+}
+
+/*--------------------------
+3Dプリンター作品
+---------------------------*/
+.maker {
+    margin: 10px 0 50px;
+    padding-top: 10px;
+    /* ページ内リンク（#maker）で飛んだとき、固定ヘッダーに隠れないように */
+    scroll-margin-top: 100px;
+}
+.maker h3 {
+    margin: 0 0 10px;
+    color: #4a5fc1;
+}
+.maker-lead {
+    margin: 0 0 24px;
+    line-height: 1.8;
+}
+.maker-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.maker-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ffe0b2;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #ffffff;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.maker-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(239, 108, 0, 0.12);
+}
+.maker-card:hover .maker-photo img {
+    transform: scale(1.06);
+}
+.maker-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+}
+.maker-body h4 {
+    margin: 0 0 8px;
+    font-size: 16px;
+    color: #333333;
+}
+.maker-body p {
+    margin: 0 0 12px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+.maker-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    list-style: none;
+    padding: 0;
+    margin: auto 0 0;
+}
+.maker-tags li {
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #fff3e0;
+    color: #b26a00;
+    font-size: 12px;
+}
+
+@media screen and (max-width: 767px) {
+    .maker {
+        scroll-margin-top: 80px;
+    }
+    .maker-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .maker-body {
+        padding: 12px;
+    }
+}
+@media screen and (max-width: 480px) {
+    .maker-grid {
+        grid-template-columns: 1fr;
     }
 }

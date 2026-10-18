@@ -8,11 +8,11 @@
     <meta name="description" content="日高陸のプロフィール">
     <meta property="og:title" content="日髙陸のプロフィール">
     <meta property="og:description" content="アプリ開発に挑戦する専門学生・日髙陸のプロフィールページ">
-    <meta property="og:image" content="https://rikuruut.github.io/website-kadai-07-07/img/mainvisual.jpeg">
-    <meta property="og:url" content="https://rikuruut.github.io/website-kadai-07-07/profile.html">
+    <meta property="og:image" content="https://rikuruut.github.io/website-portfolio/img/mainvisual.jpeg">
+    <meta property="og:url" content="https://rikuruut.github.io/website-portfolio/profile.html">
     <meta property="og:type" content="website">
     <script src="js/script.js" defer></script>
-    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Quicksand:wght@700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/profile.css">
 </head>
@@ -30,6 +30,7 @@
                 <li><a href="index.html">トップ</a></li>
                 <li><a href="profile.html">プロフィール</a></li>
                 <li><a href="works.html">成果物</a></li>
+                <li><a href="growth.html">夏の取り組み</a></li>
                 <li><a href="blog.html">ブログ</a></li>
                 <li><a href="contact.html">お問い合わせ</a></li>
             </ul>
@@ -55,14 +56,44 @@
             </div>
         </section>
 
-        <!-- スキル -->
-        <section class="skills">
-            <h3>スキル / できること</h3>
-            <ul class="skill-list">
-                <li>HTML / CSS</li>
-                <li>Python</li>
-                <li>React Native</li>
-            </ul>
+        <!-- スキル（RPGのステータス画面風） -->
+        <section class="skills" aria-labelledby="status-title">
+            <h3 id="status-title">スキル / できること</h3>
+            <div class="rpg-window status-window">
+                <div class="status-head">
+                    <div>
+                        <p class="status-name">RIKU HIDAKA</p>
+                        <p class="status-job">職業：アプリ開発見習い</p>
+                    </div>
+                    <p class="status-place">拠点：宮崎</p>
+                </div>
+
+                <!-- レベルは style="--lv: 数字" と「Lv.数字」の2か所を書き換える（最大10） -->
+                <ul class="status-list">
+                    <li class="status-item" style="--lv: 5">
+                        <span class="status-skill">HTML / CSS</span>
+                        <span class="status-lv">Lv.5</span>
+                        <span class="status-bar" aria-hidden="true"><span></span></span>
+                    </li>
+                    <li class="status-item" style="--lv: 3">
+                        <span class="status-skill">Python</span>
+                        <span class="status-lv">Lv.3</span>
+                        <span class="status-bar" aria-hidden="true"><span></span></span>
+                    </li>
+                    <li class="status-item" style="--lv: 3">
+                        <span class="status-skill">React Native</span>
+                        <span class="status-lv">Lv.3</span>
+                        <span class="status-bar" aria-hidden="true"><span></span></span>
+                    </li>
+                    <li class="status-item" style="--lv: 2">
+                        <span class="status-skill">TypeScript</span>
+                        <span class="status-lv">Lv.2</span>
+                        <span class="status-bar" aria-hidden="true"><span></span></span>
+                    </li>
+                </ul>
+
+                <p class="status-message">▶ 応用情報技術者試験に挑戦中…</p>
+            </div>
         </section>
 
         <!-- 好きなもの -->
@@ -148,9 +179,11 @@
             <li><a href="index.html">トップ</a></li>
             <li><a href="profile.html">プロフィール</a></li>
             <li><a href="works.html">成果物</a></li>
+            <li><a href="growth.html">夏の取り組み</a></li>
             <li><a href="blog.html">ブログ</a></li>
             <li><a href="contact.html">お問い合わせ</a></li>
         </ul>
+        <p class="footer-save">― SAVE COMPLETE ―</p>
         <p>&copy; 2026 Riku Hidaka</p>
     </footer>
 </body>

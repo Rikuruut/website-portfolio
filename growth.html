@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>夏の取り組み｜日髙陸</title>
+    <meta name="description" content="日髙陸の夏休みの目標と成長ログ。応用情報技術者試験・HTML/CSSの復習・CTF・3Dプリンターへの取り組みを記録しています。" />
+    <meta property="og:title" content="日髙陸の夏の取り組み" />
+    <meta property="og:description" content="夏休みの目標と、取り組んだことを記録した成長ログ" />
+    <meta property="og:image" content="https://rikuruut.github.io/website-portfolio/img/mainvisual.jpeg" />
+    <meta property="og:url" content="https://rikuruut.github.io/website-portfolio/growth.html" />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/growth.css" />
+    <script src="js/script.js" defer></script>
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Quicksand:wght@700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body class="subpage">
+    <header id="header">
+      <h1 class="logo"><a href="index.html">R.H.</a></h1>
+      <div class="hambuger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav class="navi">
+        <ul class="menu">
+          <li><a href="index.html">トップ</a></li>
+          <li><a href="profile.html">プロフィール</a></li>
+          <li><a href="works.html">成果物</a></li>
+          <li><a href="growth.html">夏の取り組み</a></li>
+          <li><a href="blog.html">ブログ</a></li>
+          <li><a href="contact.html">お問い合わせ</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page-title">
+        <h2>Summer</h2>
+        <p>夏の取り組み</p>
+      </section>
+
+      <section class="growth-lead">
+        <p>
+          夏休みは「資格」「Web制作」「セキュリティ」「ものづくり」の4つのクエストに挑戦しました。<br />
+          クリアしたものだけじゃなく、冒険の途中で気づいたことも一緒に残しています。
+        </p>
+      </section>
+
+      <!-- 実績（トロフィー） -->
+      <section class="achievements" aria-labelledby="achievement-title">
+        <div class="rpg-window">
+          <div class="achievement-head">
+            <h3 id="achievement-title">ACHIEVEMENTS<span>実績</span></h3>
+            <p class="achievement-count"><span class="achievement-unlocked-count"></span></p>
+          </div>
+          <!-- 解除済みは is-unlocked、未解除は is-locked。合格したら is-locked を is-unlocked に変えて名前を書く -->
+          <ul class="achievement-list">
+            <li class="achievement is-unlocked">
+              <span class="achievement-icon material-icons" aria-hidden="true">emoji_events</span>
+              <div>
+                <p class="achievement-name">はじめてのCTF</p>
+                <p class="achievement-desc">SEA/J主催のCTFに参加した</p>
+              </div>
+            </li>
+            <li class="achievement is-unlocked">
+              <span class="achievement-icon material-icons" aria-hidden="true">key</span>
+              <div>
+                <p class="achievement-name">解読者</p>
+                <p class="achievement-desc">問題「カメレオン」のフラグを獲得した</p>
+              </div>
+            </li>
+            <li class="achievement is-unlocked">
+              <span class="achievement-icon material-icons" aria-hidden="true">view_in_ar</span>
+              <div>
+                <p class="achievement-name">ものづくり見習い</p>
+                <p class="achievement-desc">3Dプリンターを手に入れた</p>
+              </div>
+            </li>
+            <li class="achievement is-unlocked">
+              <span class="achievement-icon material-icons" aria-hidden="true">public</span>
+              <div>
+                <p class="achievement-name">サイト管理人</p>
+                <p class="achievement-desc">ポートフォリオをGitHub Pagesで公開した</p>
+              </div>
+            </li>
+            <li class="achievement is-locked">
+              <span class="achievement-icon material-icons" aria-hidden="true">lock</span>
+              <div>
+                <p class="achievement-name">？？？</p>
+                <p class="achievement-desc">2026.11.04 解放予定</p>
+              </div>
+            </li>
+            <li class="achievement is-locked">
+              <span class="achievement-icon material-icons" aria-hidden="true">lock</span>
+              <div>
+                <p class="achievement-name">？？？</p>
+                <p class="achievement-desc">2026.11.28 解放予定</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 夏休みの目標（クエスト） -->
+      <section class="goals" aria-labelledby="goals-title">
+        <h3 class="section-title" id="goals-title">
+          <span class="material-icons" aria-hidden="true">flag</span>QUEST LIST<small>夏休みの目標</small>
+        </h3>
+
+        <div class="goal-list">
+          <!-- 応用情報技術者試験 -->
+          <article class="goal-card goal-exam">
+            <div class="quest-bar">
+              <span class="quest-no">QUEST 01</span>
+              <span class="quest-status is-challenge">挑戦中</span>
+            </div>
+            <div class="goal-head">
+              <span class="goal-icon material-icons" aria-hidden="true">school</span>
+              <div>
+                <p class="goal-category">資格</p>
+                <h4>応用情報技術者試験に合格する</h4>
+              </div>
+            </div>
+            <p class="goal-text">
+              IPAの国家試験で、ITエンジニアとしての応用力が問われる試験です。知識問題中心の科目Aと、長文読解の多い科目Bを分けて対策しています。
+            </p>
+            <ul class="exam-schedule">
+              <li>
+                <span class="exam-label">科目A</span>
+                <time datetime="2026-11-04">2026年11月4日</time>
+                <span class="exam-countdown" data-exam-date="2026-11-04"></span>
+              </li>
+              <li>
+                <span class="exam-label">科目B</span>
+                <time datetime="2026-11-28">2026年11月28日</time>
+                <span class="exam-countdown" data-exam-date="2026-11-28"></span>
+              </li>
+            </ul>
+            <p class="goal-method">
+              <span class="material-icons" aria-hidden="true">menu_book</span>
+              勉強法：Webサイト「応用情報技術者 過去問道場」で過去問を解いて、間違えた分野を復習
+            </p>
+          </article>
+
+          <!-- HTML/CSS復習 -->
+          <article class="goal-card goal-web">
+            <div class="quest-bar">
+              <span class="quest-no">QUEST 02</span>
+              <span class="quest-status is-clear">CLEAR!</span>
+            </div>
+            <div class="goal-head">
+              <span class="goal-icon material-icons" aria-hidden="true">code</span>
+              <div>
+                <p class="goal-category">Web制作</p>
+                <h4>HTML/CSSの復習</h4>
+              </div>
+            </div>
+            <p class="goal-text">
+              前期に作ったこのポートフォリオサイトを改善しながら、Flexbox・Grid・@mediaなど前期の内容を総復習しました。
+            </p>
+            <ul class="goal-tags">
+              <li>Flexbox</li>
+              <li>Grid</li>
+              <li>@media</li>
+              <li>:hover</li>
+            </ul>
+          </article>
+
+          <!-- CTF -->
+          <article class="goal-card goal-ctf">
+            <div class="quest-bar">
+              <span class="quest-no">QUEST 03</span>
+              <span class="quest-status is-clear">CLEAR!</span>
+            </div>
+            <div class="goal-head">
+              <span class="goal-icon material-icons" aria-hidden="true">security</span>
+              <div>
+                <p class="goal-category">セキュリティ</p>
+                <h4>CTFに参加する</h4>
+              </div>
+            </div>
+            <p class="goal-text">
+              SEA/J主催のCTF（情報セキュリティの競技）に参加。フォレンジック問題「カメレオン」を解きました。
+            </p>
+            <ol class="ctf-steps">
+              <li>PNG画像に隠されたデータを発見</li>
+              <li>中から暗号化ZIPを取り出す</li>
+              <li>画像のLSBからパスワードを抽出</li>
+              <li>音声ファイルのスペクトログラムからフラグ獲得</li>
+            </ol>
+          </article>
+
+          <!-- 3Dプリンター -->
+          <article class="goal-card goal-maker">
+            <div class="quest-bar">
+              <span class="quest-no">QUEST 04</span>
+              <span class="quest-status is-progress">進行中</span>
+            </div>
+            <div class="goal-head">
+              <span class="goal-icon material-icons" aria-hidden="true">view_in_ar</span>
+              <div>
+                <p class="goal-category">ものづくり</p>
+                <h4>3Dプリンターで作品を作る</h4>
+              </div>
+            </div>
+            <p class="goal-text">
+              3Dプリンター（Bambu Lab A1 mini）を購入。データの調整から出力、塗装まで自分でやっています。
+            </p>
+            <a href="works.html#maker" class="goal-link">作品を見る →</a>
+          </article>
+        </div>
+      </section>
+
+      <!-- 成長ログ -->
+      <section class="growth-log" aria-labelledby="log-title">
+        <h3 class="section-title" id="log-title">
+          <span class="material-icons" aria-hidden="true">auto_stories</span>ADVENTURE LOG<small>成長ログ</small>
+        </h3>
+        <p class="log-note">夏休み中の冒険を、新しい順に記録しています。</p>
+
+        <!-- ▼ ここから下は例文。自分の内容に書き換える（1記録＝1つの article） -->
+        <div class="log-list">
+          <article class="log-card">
+            <div class="log-meta">
+              <time datetime="2026-09-20">2026.09.20</time>
+              <span class="log-tag">HTML/CSS</span>
+            </div>
+            <h4>夏の取り組みページを追加した</h4>
+            <dl class="log-detail">
+              <div class="log-row log-done">
+                <dt>獲得したもの<small>できたこと</small></dt>
+                <dd>カード型レイアウトで目標と成長ログをまとめるページを作れた</dd>
+              </div>
+              <div class="log-row log-notice">
+                <dt>ひらめき<small>気づいたこと</small></dt>
+                <dd>同じ形のカードを並べると、情報が多くても読みやすくなる</dd>
+              </div>
+              <div class="log-row log-next">
+                <dt>次のクエスト<small>次にやること</small></dt>
+                <dd>3Dプリンターの作品写真を増やしてWorksを充実させる</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="log-card">
+            <div class="log-meta">
+              <time datetime="2026-09-05">2026.09.05</time>
+              <span class="log-tag">応用情報</span>
+            </div>
+            <h4>過去問道場で苦手分野を洗い出した</h4>
+            <dl class="log-detail">
+              <div class="log-row log-done">
+                <dt>獲得したもの<small>できたこと</small></dt>
+                <dd>分野別に過去問を解いて、正答率の低い分野が分かった</dd>
+              </div>
+              <div class="log-row log-notice">
+                <dt>ひらめき<small>気づいたこと</small></dt>
+                <dd>なんとなく解くより、分野を絞った方が復習の効率がいい</dd>
+              </div>
+              <div class="log-row log-next">
+                <dt>次のクエスト<small>次にやること</small></dt>
+                <dd>科目Bの長文問題に慣れるため、時間を計って解く</dd>
+              </div>
+            </dl>
+          </article>
+
+          <article class="log-card">
+            <div class="log-meta">
+              <time datetime="2026-08-20">2026.08.20</time>
+              <span class="log-tag">CTF</span>
+            </div>
+            <h4>CTFでフォレンジック問題を解いた</h4>
+            <dl class="log-detail">
+              <div class="log-row log-done">
+                <dt>獲得したもの<small>できたこと</small></dt>
+                <dd>何重にも隠されたデータを、ツールを使い分けて取り出せた</dd>
+              </div>
+              <div class="log-row log-notice">
+                <dt>ひらめき<small>気づいたこと</small></dt>
+                <dd>画像や音声にも情報を隠せると知って、ファイルの見方が変わった</dd>
+              </div>
+              <div class="log-row log-next">
+                <dt>次のクエスト<small>次にやること</small></dt>
+                <dd>Web系の問題にも挑戦して、解けるジャンルを広げる</dd>
+              </div>
+            </dl>
+          </article>
+        </div>
+        <!-- ▲ 例文ここまで -->
+      </section>
+
+      <section class="links">
+        <a href="works.html" class="btn">成果物を見る →</a>
+        <a href="blog.html" class="btn btn-sub">開発ブログを見る →</a>
+      </section>
+    </main>
+
+    <footer id="footer">
+      <ul class="footer-menu">
+        <li><a href="index.html">トップ</a></li>
+        <li><a href="profile.html">プロフィール</a></li>
+        <li><a href="works.html">成果物</a></li>
+        <li><a href="growth.html">夏の取り組み</a></li>
+        <li><a href="blog.html">ブログ</a></li>
+        <li><a href="contact.html">お問い合わせ</a></li>
+      </ul>
+      <p class="footer-save">― SAVE COMPLETE ―</p>
+      <p>&copy; 2026 Riku Hidaka</p>
+    </footer>
+  </body>
+</html>
