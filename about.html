@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>自己紹介｜日髙 陸</title>
+    <meta name="description" content="アプリ開発エンジニア志望・日髙陸の自己紹介。使える技術と使った作品、資格やCTFなどの学習記録。">
+    <meta property="og:title" content="自己紹介｜日髙 陸のポートフォリオ">
+    <meta property="og:description" content="アプリ開発エンジニア志望・日髙陸の自己紹介と学習記録">
+    <meta property="og:url" content="https://rikuruut.github.io/website-portfolio/about.html">
+    <meta property="og:type" content="profile">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/page.css">
+    <link rel="stylesheet" href="css/print.css" media="print">
+    <script src="js/script.js" defer></script>
+</head>
+
+<body data-page="about">
+    <a class="skip" href="#main">本文へスキップ</a>
+
+    <header class="site-head">
+        <div class="wrap site-head__inner">
+            <a class="brand" href="index.html">
+                <span class="brand__mark" aria-hidden="true">RH</span>
+                <span class="brand__name">日髙 陸<small>HIDAKA RIKU</small></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden">メニュー</span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="メインメニュー">
+                <ul>
+                    <li><a href="works/index.html" data-nav="works">WORKS<small>作品</small></a></li>
+                    <li><a href="log.html" data-nav="log">LOG<small>開発ログ</small></a></li>
+                    <li><a href="about.html" data-nav="about">ABOUT<small>自己紹介</small></a></li>
+                    <li><a href="#contact">CONTACT<small>連絡先</small></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head">
+            <div class="wrap about-head">
+                <div>
+                    <p class="label">ABOUT</p>
+                    <h1>日髙 陸</h1>
+                    <p>
+                        宮崎の専門学校に通う3年生です。アプリ開発に興味を持ち、作ったアプリを市場に公開できるよう取り組んでいます。
+                        いまは、自分の悩みから生まれたタイマーアプリ「Ranbit」の作り直しと、チームで作るゲーム「モンじゃん！」の開発を進めています。
+                    </p>
+                </div>
+                <dl class="title-block" aria-label="プロフィール">
+                    <div class="span"><dt>氏名</dt><dd>日髙 陸（ひだか りく）</dd></div>
+                    <div class="span"><dt>志望</dt><dd>アプリ開発職</dd></div>
+                    <div class="span"><dt>所属</dt><dd>宮崎の専門学校 3年 <span class="todo">学校名・学科名</span></dd></div>
+                    <div class="span"><dt>卒業</dt><dd>2028年3月 予定</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <!-- 技術：自己評価の数値ではなく「どこで使ったか」で示す -->
+        <section class="section section--flush" aria-labelledby="skills-title">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-head__no">01</span>
+                    <h2 id="skills-title">使ってきた技術</h2>
+                    <span class="sec-head__en">SKILLS</span>
+                </header>
+                <div class="table-wrap">
+                    <table class="skills">
+                        <caption class="visually-hidden">技術と、その技術を使った作品</caption>
+                        <thead>
+                            <tr><th scope="col">技術</th><th scope="col">使った作品</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">React Native ・ Expo ・ TypeScript</th>
+                                <td><a href="works/ranbit.html">Ranbit 2.0</a>（開発中）</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Python ・ FastAPI</th>
+                                <td><a href="works/monjan.html">モンじゃん！</a>（サーバー担当）</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Flutter ・ Android Studio</th>
+                                <td><a href="works/ranbit.html">Ranbit 1.0</a>（コンテスト出展）</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">JavaScript ・ MediaPipe</th>
+                                <td><a href="works/index.html#gesture">AIジェスチャー認識</a>、<a href="works/index.html#janken">AIじゃんけん</a></td>
+                            </tr>
+                            <tr>
+                                <th scope="row">HTML ・ CSS</th>
+                                <td>このポートフォリオ、Webアプリ各種</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Git ・ GitHub</th>
+                                <td>すべての作品のソースコード管理</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学習の記録（旧「夏の取り組み」） -->
+        <section class="section" aria-labelledby="study-title">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-head__no">02</span>
+                    <h2 id="study-title">学習の記録</h2>
+                    <span class="sec-head__en">STUDY</span>
+                </header>
+
+                <div class="study">
+                    <article class="study__item">
+                        <p class="label">資格</p>
+                        <h3>応用情報技術者試験</h3>
+                        <dl class="spec">
+                            <dt>科目A</dt><dd><time datetime="2026-11-04">2026.11.04</time> 受験</dd>
+                            <dt>科目B</dt><dd><time datetime="2026-11-28">2026.11.28</time> 受験</dd>
+                            <dt>結果</dt><dd><span class="todo">合否（発表後に記入）</span></dd>
+                        </dl>
+                        <p>知識問題中心の科目Aと、長文読解の多い科目Bを分けて対策しました。「応用情報技術者 過去問道場」で分野別に過去問を解き、正答率の低い分野から復習しています。</p>
+                    </article>
+
+                    <article class="study__item" id="ctf">
+                        <p class="label">セキュリティ</p>
+                        <h3>CTF（SEA/J 主催）に初参加</h3>
+                        <p>フォレンジック問題「カメレオン」で、何重にも隠されたデータを順にたどってフラグを獲得しました。</p>
+                        <ol class="steps">
+                            <li>PNG画像に隠されたデータを発見</li>
+                            <li>中から暗号化ZIPを取り出す</li>
+                            <li>画像のLSBからパスワードを抽出</li>
+                            <li>音声ファイルのスペクトログラムからフラグを獲得</li>
+                        </ol>
+                    </article>
+
+                    <article class="study__item">
+                        <p class="label">ものづくり</p>
+                        <h3>3Dプリンター</h3>
+                        <p>Bambu Lab A1 mini を購入し、出力の向きやサポートを調整しながら作品を作っています。</p>
+                        <p><a href="works/index.html#maker">作品を見る →</a></p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="like-title">
+            <div class="wrap">
+                <header class="sec-head">
+                    <span class="sec-head__no">03</span>
+                    <h2 id="like-title">好きなもの</h2>
+                    <span class="sec-head__en">FAVORITES</span>
+                </header>
+                <p class="likes">ゲーム（モンハン、バイオハザード）／ マーベル映画 ／ ちいかわ（モモンガ推し）</p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-foot" id="contact">
+        <div class="wrap">
+            <div class="site-foot__grid">
+                <div>
+                    <p class="label">CONTACT</p>
+                    <h2>連絡先</h2>
+                    <p>ご質問や面談のご連絡は、メールでお気軽にどうぞ。<br>作品のコードはGitHubで公開しています。</p>
+                </div>
+                <ul class="contact-list">
+                    <li><span class="label">MAIL</span><span><a href="mailto:your-address@example.com">your-address@example.com</a> <span class="todo">メール</span></span></li>
+                    <li><span class="label">GITHUB</span><a href="https://github.com/Rikuruut" target="_blank" rel="noopener">github.com/Rikuruut</a></li>
+                </ul>
+            </div>
+            <div class="site-foot__bottom">
+                <span>&copy; 2026 HIDAKA RIKU</span>
+                <span>REV. 2026.12.08</span>
+                <button type="button" class="print-btn" data-print>印刷・PDFで保存</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

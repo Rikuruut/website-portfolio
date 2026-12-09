@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>モンじゃん！｜日髙 陸</title>
+    <meta name="description" content="AIでモンスターを生成して戦わせるゲーム「モンじゃん！」。3人チームで開発中、2027年1月展示予定。担当は画像生成とFastAPIサーバー。">
+    <meta property="og:title" content="モンじゃん！｜日髙 陸のポートフォリオ">
+    <meta property="og:description" content="AIでモンスターを生成して戦わせるゲーム。3人チームで開発中">
+    <meta property="og:url" content="https://rikuruut.github.io/website-portfolio/works/monjan.html">
+    <meta property="og:type" content="article">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/page.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body data-page="works" class="theme-monjan">
+    <a class="skip" href="#main">本文へスキップ</a>
+
+    <header class="site-head">
+        <div class="wrap site-head__inner">
+            <a class="brand" href="../index.html">
+                <span class="brand__mark" aria-hidden="true">RH</span>
+                <span class="brand__name">日髙 陸<small>HIDAKA RIKU</small></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden">メニュー</span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="メインメニュー">
+                <ul>
+                    <li><a href="index.html" data-nav="works">WORKS<small>作品</small></a></li>
+                    <li><a href="../log.html" data-nav="log">LOG<small>開発ログ</small></a></li>
+                    <li><a href="../about.html" data-nav="about">ABOUT<small>自己紹介</small></a></li>
+                    <li><a href="#contact">CONTACT<small>連絡先</small></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head work-head grid-bg">
+            <div class="wrap work-head__inner">
+                <div>
+                    <p class="label"><a href="index.html">WORKS</a> ／ DWG. MJ</p>
+                    <h1>モンじゃん！</h1>
+                    <p class="work-head__catch">AIでモンスターを生み出して、戦わせる。</p>
+                    <p>
+                        AIでモンスターを生成して戦わせるゲームです。2027年1月の展示に向けて、3人のチームで開発しています。
+                        わたしはモンスターの<strong>画像生成</strong>と、ゲームとAIをつなぐ<strong>FastAPIサーバー</strong>を担当しています。
+                    </p>
+                </div>
+
+                <dl class="title-block" aria-label="作品の概要">
+                    <div class="span"><dt>種別</dt><dd>ゲーム ／ チーム開発（3人）</dd></div>
+                    <div class="span"><dt>担当</dt><dd><strong class="accent-text">画像生成 ／ FastAPIサーバー</strong></dd></div>
+                    <div class="span"><dt>技術</dt><dd>Python・FastAPI <span class="todo">画像生成に使っているモデル・ライブラリ</span></dd></div>
+                    <div><dt>状態</dt><dd><span class="status status--live">開発中</span></dd></div>
+                    <div><dt>展示</dt><dd>2027年1月 予定</dd></div>
+                    <div class="span"><dt>リンク</dt><dd><a href="#" target="_blank" rel="noopener">GitHub</a> <span class="todo">URL</span></dd></div>
+                    <div><dt>REV.</dt><dd class="mono">2026.12.08</dd></div>
+                    <div><dt>DWG.</dt><dd class="mono">MJ-00</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="wrap work-layout">
+            <nav class="toc" aria-label="このページの目次">
+                <p class="label">CONTENTS</p>
+                <ol>
+                    <li><a href="#role"><span>MJ-01</span>担当範囲</a></li>
+                    <li><a href="#problem"><span>MJ-02</span>課題</a></li>
+                    <li><a href="#approach"><span>MJ-03</span>工夫</a></li>
+                    <li><a href="#result"><span>MJ-04</span>結果</a></li>
+                    <li><a href="#learned"><span>MJ-05</span>学び</a></li>
+                </ol>
+            </nav>
+
+            <div class="work-body">
+                <!-- MJ-01 担当範囲：チーム開発では「自分が何をしたか」を最初に示す -->
+                <section class="step" id="role" aria-labelledby="role-title">
+                    <header class="step__head">
+                        <span class="step__no">MJ-01</span>
+                        <h2 id="role-title">担当範囲</h2>
+                    </header>
+                    <p>色の付いた部分が、わたしの担当です。</p>
+
+                    <figure class="fig">
+                        <div class="fig__frame grid-bg">
+                            <svg viewBox="0 0 640 250" role="img" aria-labelledby="sys-title sys-desc" class="diagram">
+                                <title id="sys-title">モンじゃん！のシステム構成図</title>
+                                <desc id="sys-desc">ゲーム画面からFastAPIサーバーにリクエストを送り、サーバーが画像生成を呼び出してモンスター画像を返す。FastAPIサーバーと画像生成が日髙の担当。</desc>
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                        <path d="M0,0 L10,5 L0,10 z" class="d-fill"/>
+                                    </marker>
+                                </defs>
+                                <!-- 担当範囲の囲み -->
+                                <rect x="246" y="22" width="380" height="190" rx="4" class="d-zone"/>
+                                <text x="258" y="42" class="d-zone-label">担当：日髙</text>
+
+                                <rect x="20" y="86" width="160" height="70" rx="6" class="d-box"/>
+                                <text x="100" y="116" class="d-text">ゲーム画面</text>
+                                <text x="100" y="136" class="d-sub">チームメンバー担当</text>
+
+                                <rect x="258" y="86" width="160" height="70" rx="6" class="d-box d-accent"/>
+                                <text x="338" y="116" class="d-text">FastAPI サーバー</text>
+                                <text x="338" y="136" class="d-sub">Python</text>
+
+                                <rect x="450" y="86" width="160" height="70" rx="6" class="d-box d-accent"/>
+                                <text x="530" y="116" class="d-text">画像生成</text>
+                                <text x="530" y="136" class="d-sub">モンスター画像</text>
+
+                                <line x1="180" y1="108" x2="256" y2="108" class="d-line" marker-end="url(#arrow)"/>
+                                <text x="212" y="100" class="d-label">リクエスト</text>
+                                <line x1="256" y1="134" x2="182" y2="134" class="d-line" marker-end="url(#arrow)"/>
+                                <text x="212" y="152" class="d-label">画像</text>
+
+                                <line x1="418" y1="108" x2="448" y2="108" class="d-line" marker-end="url(#arrow)"/>
+                                <line x1="448" y1="134" x2="420" y2="134" class="d-line" marker-end="url(#arrow)"/>
+                            </svg>
+                        </div>
+                        <figcaption><span class="label">FIG.01</span>システム構成図 <span class="todo">実際の構成に合わせて修正</span></figcaption>
+                    </figure>
+
+                    <dl class="spec spec--boxed">
+                        <dt>画像生成</dt>
+                        <dd><span class="todo">何を入力に、どうやってモンスター画像を作っているか</span></dd>
+                        <dt>FastAPI</dt>
+                        <dd><span class="todo">どんなAPIを用意しているか（例：生成リクエストを受けて画像を返す）</span></dd>
+                    </dl>
+                </section>
+
+                <section class="step" id="problem" aria-labelledby="problem-title">
+                    <header class="step__head">
+                        <span class="step__no">MJ-02</span>
+                        <h2 id="problem-title">課題</h2>
+                    </header>
+                    <p><span class="todo">担当部分で難しかったこと（例：生成にかかる時間、画像の品質のばらつき）</span></p>
+                </section>
+
+                <section class="step" id="approach" aria-labelledby="approach-title">
+                    <header class="step__head">
+                        <span class="step__no">MJ-03</span>
+                        <h2 id="approach-title">工夫</h2>
+                    </header>
+                    <p><span class="todo">課題に対してどう工夫したか。チーム内での分担やすり合わせの工夫も</span></p>
+                </section>
+
+                <section class="step" id="result" aria-labelledby="result-title">
+                    <header class="step__head">
+                        <span class="step__no">MJ-04</span>
+                        <h2 id="result-title">結果</h2>
+                    </header>
+                    <p>2027年1月の展示に向けて開発中です。展示後に結果を追記します。</p>
+                </section>
+
+                <section class="step" id="learned" aria-labelledby="learned-title">
+                    <header class="step__head">
+                        <span class="step__no">MJ-05</span>
+                        <h2 id="learned-title">学び</h2>
+                    </header>
+                    <p><span class="todo">チーム開発や画像生成・API開発を通して学んだこと</span></p>
+                </section>
+
+                <nav class="pager" aria-label="ほかの作品">
+                    <a href="ranbit.html">← Ranbit</a>
+                    <a href="index.html">作品一覧 →</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-foot" id="contact">
+        <div class="wrap">
+            <div class="site-foot__grid">
+                <div>
+                    <p class="label">CONTACT</p>
+                    <h2>連絡先</h2>
+                    <p>ご質問や面談のご連絡は、メールでお気軽にどうぞ。<br>作品のコードはGitHubで公開しています。</p>
+                </div>
+                <ul class="contact-list">
+                    <li><span class="label">MAIL</span><span><a href="mailto:your-address@example.com">your-address@example.com</a> <span class="todo">メール</span></span></li>
+                    <li><span class="label">GITHUB</span><a href="https://github.com/Rikuruut" target="_blank" rel="noopener">github.com/Rikuruut</a></li>
+                </ul>
+            </div>
+            <div class="site-foot__bottom">
+                <span>&copy; 2026 HIDAKA RIKU</span>
+                <span>REV. 2026.12.08</span>
+                <button type="button" class="print-btn" data-print>印刷・PDFで保存</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

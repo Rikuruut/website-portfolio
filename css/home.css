@@ -1,0 +1,296 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   表題欄ヒーロー
+   ========================================================== */
+.hero {
+    border-bottom: 1px solid var(--ink);
+}
+.hero__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 470px);
+    gap: 48px;
+    align-items: end;
+    padding-top: 72px;
+    padding-bottom: 72px;
+}
+.hero__name {
+    display: flex;
+    flex-direction: column;
+    margin: 14px 0 18px;
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1.15;
+}
+.hero__name span {
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 15px;
+    font-weight: 400;
+    letter-spacing: 0.3em;
+    color: var(--ink-mute);
+    text-transform: uppercase;
+}
+.hero__role {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 2px 10px;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+}
+.hero__catch {
+    margin-bottom: 28px;
+    font-size: 18px;
+    color: var(--ink-soft);
+}
+.hero__block {
+    box-shadow: 6px 6px 0 var(--paper-2);
+}
+
+/* ==========================================================
+   01 代表作
+   ========================================================== */
+.feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 48px;
+    align-items: center;
+}
+.feature__title {
+    margin: 6px 0 4px;
+    font-size: 44px;
+    letter-spacing: 0.04em;
+    color: var(--accent-ink);
+}
+.feature__catch {
+    font-size: 19px;
+    font-weight: 700;
+}
+.feature__spec {
+    margin: 22px 0 26px;
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+}
+.feature__fig .fig__frame {
+    padding: 32px 24px;
+}
+
+/* ==========================================================
+   02 進行中
+   ========================================================== */
+.current {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: 48px;
+    align-items: start;
+}
+.current__title {
+    margin: 6px 0 12px;
+    font-size: 30px;
+    color: var(--accent-ink);
+}
+.current p {
+    margin-bottom: 22px;
+}
+.current__spec {
+    padding: 18px 20px;
+    border: 1px solid var(--ink);
+    border-left: 4px solid var(--accent);
+    background: var(--accent-tint);
+    gap: 10px 18px;
+}
+.current__role {
+    color: var(--accent-ink);
+}
+
+/* ==========================================================
+   04 これまでの歩み（Gitブランチ図）
+   ========================================================== */
+.history {
+    max-width: 760px;
+}
+.graph-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-bottom: 18px;
+    list-style: none;
+    font-size: 13px;
+    color: var(--ink-soft);
+}
+.graph-legend li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.graph-legend li::before {
+    content: "";
+    width: 18px;
+    border-top: 2px solid var(--c, var(--ink));
+}
+.graph-legend .lg-rb { --c: var(--ranbit); }
+.graph-legend .lg-mj { --c: var(--monjan); }
+.graph-legend .lg-plan::before { border-top-style: dashed; border-color: var(--ink-mute); }
+
+.graph {
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+.commit {
+    --x-main: 12px;
+    --x-rb: 36px;
+    --x-mj: 60px;
+    display: grid;
+    grid-template-columns: 84px 6.5em minmax(0, 1fr);
+    align-items: center;
+    min-height: 56px;
+    border-bottom: 1px solid var(--line);
+}
+.commit__date {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-mute);
+}
+.commit__msg {
+    margin: 0;
+    padding: 12px 0;
+    line-height: 1.6;
+}
+.is-plan .commit__msg,
+.is-plan .commit__date {
+    color: var(--ink-mute);
+}
+
+/* 線と点 */
+.g {
+    position: relative;
+    align-self: stretch;
+    margin-bottom: -1px;
+}
+.g i {
+    position: absolute;
+    display: block;
+}
+.g [class^="ln-"] {
+    top: 0;
+    bottom: 0;
+    margin-left: -1px;
+    border-left: 2px solid var(--c);
+}
+.g [class^="ln-"].top { bottom: 50%; }
+.g [class^="ln-"].bot { top: 50%; }
+.g [class^="fk-"] {
+    top: 50%;
+    left: var(--x-main);
+    margin-top: -1px;
+    border-top: 2px solid var(--c);
+}
+.g .dot {
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    border: 2px solid var(--c);
+    border-radius: 50%;
+    background: var(--c);
+}
+.g .ln-main, .g .dot.main { --c: var(--ink); left: var(--x-main); }
+.g .ln-rb, .g .dot.rb { --c: var(--ranbit); left: var(--x-rb); }
+.g .ln-mj, .g .dot.mj { --c: var(--monjan); left: var(--x-mj); }
+.g .fk-rb { --c: var(--ranbit); width: calc(var(--x-rb) - var(--x-main)); }
+.g .fk-mj { --c: var(--monjan); width: calc(var(--x-mj) - var(--x-main)); }
+
+/* 予定：点は白抜き、その枝の線は点線 */
+.is-plan .dot {
+    background: var(--paper);
+}
+.is-plan [class^="ln-"].bot {
+    border-left-style: dashed;
+}
+.is-plan [class^="fk-"] {
+    border-top-style: dashed;
+}
+
+/* ==========================================================
+   05 最新の開発ログ
+   ========================================================== */
+.log-mini {
+    list-style: none;
+    border-top: 1px solid var(--ink);
+}
+.log-mini li {
+    display: grid;
+    grid-template-columns: 7.5em 7em minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+.log-mini time {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--ink-mute);
+}
+.log-mini a {
+    font-weight: 700;
+}
+.log-mini__more {
+    margin-top: 24px;
+}
+
+/* ==========================================================
+   スマホ・タブレット
+   ========================================================== */
+@media (max-width: 900px) {
+    .hero__inner,
+    .feature,
+    .current {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+    .hero__inner {
+        padding-top: 48px;
+        padding-bottom: 48px;
+    }
+    .feature__fig {
+        max-width: 360px;
+    }
+}
+
+@media (max-width: 720px) {
+    .hero__block {
+        box-shadow: none;
+    }
+    .feature__title {
+        font-size: 36px;
+    }
+    .commit {
+        grid-template-columns: 76px minmax(0, 1fr);
+        grid-template-areas:
+            "g date"
+            "g msg";
+        align-items: start;
+        padding-top: 10px;
+    }
+    .g {
+        grid-area: g;
+        margin-top: -10px;
+    }
+    .g [class^="ln-"].top { bottom: calc(100% - 22px); }
+    .g [class^="ln-"].bot { top: 22px; }
+    .g [class^="fk-"],
+    .g .dot { top: 22px; }
+    .commit__date { grid-area: date; }
+    .commit__msg { grid-area: msg; padding: 0 0 12px; }
+
+    .log-mini li {
+        grid-template-columns: auto 1fr;
+        gap: 2px 12px;
+    }
+    .log-mini a {
+        grid-column: 1 / -1;
+    }
+}

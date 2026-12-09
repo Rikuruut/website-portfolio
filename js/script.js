@@ -1,48 +1,77 @@
-// ハンバーガーメニューの開閉
-const hamburger = document.querySelector('.hambuger');
-const navi = document.querySelector('.navi');
+// スマホ用メニューの開閉
+const navToggle = document.querySelector('.nav-toggle');
+const siteNav = document.getElementById('site-nav');
 
-if (hamburger && navi) {
-    hamburger.addEventListener('click', () => {
-        navi.classList.toggle('open');
+if (navToggle && siteNav) {
+    const setOpen = (open) => {
+        navToggle.setAttribute('aria-expanded', String(open));
+        siteNav.classList.toggle('is-open', open);
+    };
+
+    navToggle.addEventListener('click', () => {
+        setOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    // メニュー内のリンクを押したら閉じる（ページ内リンク用）
+    siteNav.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && navToggle.getAttribute('aria-expanded') === 'true') {
+            setOpen(false);
+            navToggle.focus();
+        }
     });
 }
 
-// 試験日までのカウントダウン（夏の取り組みページ）
-// data-exam-date="YYYY-MM-DD" が付いた要素に「あと◯日」を表示する
-const countdowns = document.querySelectorAll('[data-exam-date]');
+// 今いるページのナビに印を付ける（<body data-page="..."> と <a data-nav="..."> を対応させる）
+const currentPage = document.body.dataset.page;
 
-countdowns.forEach((el) => {
-    const examDate = new Date(el.dataset.examDate + 'T00:00:00');
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const diffDays = Math.round((examDate - today) / (1000 * 60 * 60 * 24));
-
-    if (diffDays > 0) {
-        el.textContent = 'あと' + diffDays + '日';
-    } else if (diffDays === 0) {
-        el.textContent = '本日受験';
-    } else {
-        el.textContent = '受験済み';
-    }
-});
-
-// 実績の解除数を数えて「4 / 6 解除」のように表示する
-const achievementCount = document.querySelector('.achievement-unlocked-count');
-
-if (achievementCount) {
-    const total = document.querySelectorAll('.achievement').length;
-    const unlocked = document.querySelectorAll('.achievement.is-unlocked').length;
-    achievementCount.textContent = unlocked + ' / ' + total + ' 解除';
+if (currentPage) {
+    document.querySelectorAll('[data-nav]').forEach((link) => {
+        if (link.dataset.nav === currentPage) {
+            link.setAttribute('aria-current', 'page');
+        }
+    });
 }
 
-// 今いるページのナビに印を付ける（▶カーソルを表示するため）
-const currentFile = location.pathname.split('/').pop() || 'index.html';
+// 開発ログをプロジェクトで絞り込む（log.html）
+const filterButtons = document.querySelectorAll('[data-filter]');
+const logEntries = document.querySelectorAll('[data-project]');
+const emptyMessage = document.querySelector('.log-empty');
 
-document.querySelectorAll('#header .navi .menu a').forEach((link) => {
-    if (link.getAttribute('href') === currentFile) {
-        link.classList.add('is-current');
-        link.setAttribute('aria-current', 'page');
-    }
+const applyFilter = (project) => {
+    let shown = 0;
+
+    logEntries.forEach((entry) => {
+        const match = project === 'all' || entry.dataset.project === project;
+        entry.hidden = !match;
+        if (match) shown++;
+    });
+
+    filterButtons.forEach((button) => {
+        button.setAttribute('aria-pressed', String(button.dataset.filter === project));
+    });
+
+    if (emptyMessage) emptyMessage.hidden = shown > 0;
+};
+
+if (filterButtons.length > 0) {
+    filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            applyFilter(button.dataset.filter);
+            history.replaceState(null, '', button.dataset.filter === 'all' ? location.pathname : '?project=' + button.dataset.filter);
+        });
+    });
+
+    // 作品ページから log.html?project=ranbit のように来たら、最初から絞り込んでおく
+    const initial = new URLSearchParams(location.search).get('project');
+    const known = Array.from(filterButtons).some((button) => button.dataset.filter === initial);
+    applyFilter(known ? initial : 'all');
+}
+
+// 「印刷・PDFで保存」ボタン
+document.querySelectorAll('[data-print]').forEach((button) => {
+    button.addEventListener('click', () => window.print());
 });

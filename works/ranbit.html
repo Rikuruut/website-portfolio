@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ranbit｜日髙 陸</title>
+    <meta name="description" content="終わる時間がランダムなタイマーアプリ「Ranbit」。コンテスト出展した1.0から、React Native/Expoで作り直す2.0までの課題・工夫・結果・学び。">
+    <meta property="og:title" content="Ranbit｜日髙 陸のポートフォリオ">
+    <meta property="og:description" content="終わる時間がランダムなタイマーアプリ「Ranbit」の設計と制作の記録">
+    <meta property="og:image" content="https://rikuruut.github.io/website-portfolio/img/ranbit-new-screenshot.png">
+    <meta property="og:url" content="https://rikuruut.github.io/website-portfolio/works/ranbit.html">
+    <meta property="og:type" content="article">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+JP:wght@400;500;700&display=swap">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/page.css">
+    <link rel="stylesheet" href="../css/print.css" media="print">
+    <script src="../js/script.js" defer></script>
+</head>
+
+<body data-page="works" class="theme-ranbit">
+    <a class="skip" href="#main">本文へスキップ</a>
+
+    <header class="site-head">
+        <div class="wrap site-head__inner">
+            <a class="brand" href="../index.html">
+                <span class="brand__mark" aria-hidden="true">RH</span>
+                <span class="brand__name">日髙 陸<small>HIDAKA RIKU</small></span>
+            </a>
+            <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+                <span class="nav-toggle__bar" aria-hidden="true"></span>
+                <span class="visually-hidden">メニュー</span>
+            </button>
+            <nav id="site-nav" class="site-nav" aria-label="メインメニュー">
+                <ul>
+                    <li><a href="index.html" data-nav="works">WORKS<small>作品</small></a></li>
+                    <li><a href="../log.html" data-nav="log">LOG<small>開発ログ</small></a></li>
+                    <li><a href="../about.html" data-nav="about">ABOUT<small>自己紹介</small></a></li>
+                    <li><a href="#contact">CONTACT<small>連絡先</small></a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main">
+        <header class="page-head work-head grid-bg">
+            <div class="wrap work-head__inner">
+                <div>
+                    <p class="label"><a href="index.html">WORKS</a> ／ DWG. RB</p>
+                    <h1>Ranbit</h1>
+                    <p class="work-head__catch">物足りないから、またやりたくなる。</p>
+                    <p>
+                        Ranbitは「Random（ランダム）」と「Habit（習慣）」を組み合わせた造語です。
+                        終わる時間をあえてランダムにして、時間を気にしすぎず、自然と「またやりたくなる」感覚をつくるタイマーアプリを目指しています。
+                    </p>
+                </div>
+
+                <dl class="title-block" aria-label="作品の概要">
+                    <div class="span"><dt>種別</dt><dd>スマホアプリ ／ 個人開発</dd></div>
+                    <div class="span"><dt>1.0</dt><dd>Flutter・Android Studio<br>アプリコンテスト出展 <span class="todo">コンテスト名・結果</span></dd></div>
+                    <div class="span"><dt>2.0</dt><dd>React Native・Expo・TypeScript<br><span class="status status--live">開発中</span>　ストア公開予定</dd></div>
+                    <div class="span">
+                        <dt>リンク</dt>
+                        <dd>
+                            <a href="https://ranbit-project.web.app/" target="_blank" rel="noopener">1.0 のデモ</a><br>
+                            <a href="#" target="_blank" rel="noopener">GitHub（1.0）</a> <span class="todo">URL</span><br>
+                            <a href="#" target="_blank" rel="noopener">GitHub（2.0）</a> <span class="todo">URL</span>
+                        </dd>
+                    </div>
+                    <div><dt>REV.</dt><dd class="mono">2026.12.08</dd></div>
+                    <div><dt>DWG.</dt><dd class="mono">RB-00</dd></div>
+                </dl>
+            </div>
+        </header>
+
+        <div class="wrap work-layout">
+            <nav class="toc" aria-label="このページの目次">
+                <p class="label">CONTENTS</p>
+                <ol>
+                    <li><a href="#problem"><span>RB-01</span>課題</a></li>
+                    <li><a href="#approach"><span>RB-02</span>工夫</a></li>
+                    <li><a href="#result"><span>RB-03</span>結果</a></li>
+                    <li><a href="#learned"><span>RB-04</span>学び</a></li>
+                    <li><a href="#design"><span>RB-05</span>設計資料</a></li>
+                    <li><a href="#logs"><span>RB-06</span>開発ログ</a></li>
+                </ol>
+            </nav>
+
+            <div class="work-body">
+                <!-- RB-01 課題 -->
+                <section class="step" id="problem" aria-labelledby="problem-title">
+                    <header class="step__head">
+                        <span class="step__no">RB-01</span>
+                        <h2 id="problem-title">課題</h2>
+                    </header>
+                    <h3>使う人の悩み</h3>
+                    <p>
+                        作業用のタイマーは、残り時間が見えると逆に気になって集中できない。何かを習慣にしようとしても続かない。
+                        自分自身のそんな経験が出発点です。
+                    </p>
+                    <h3>1.0 を触り直して見えた課題</h3>
+                    <p>
+                        コンテスト後に1.0をあらためて使ってみると、「動くことは動くけれど、また使いたくなるまでは遠い」と感じました。
+                    </p>
+                    <ul class="checklist">
+                        <li>UI の情報が整理されていない</li>
+                        <li>続けたくなる仕組みがない</li>
+                        <li>アプリとしての世界観がない</li>
+                    </ul>
+                    <p>
+                        直そうとすると、この3つが全部つながっていて、部分的な修正では解決できないことが分かりました。
+                    </p>
+                </section>
+
+                <!-- RB-02 工夫 -->
+                <section class="step" id="approach" aria-labelledby="approach-title">
+                    <header class="step__head">
+                        <span class="step__no">RB-02</span>
+                        <h2 id="approach-title">工夫</h2>
+                    </header>
+                    <ol class="points">
+                        <li>
+                            <h3>終わる時間をランダムにする</h3>
+                            <p>残り時間を見せないことで、時間を気にせず目の前の作業に集中できるようにしました。終わり方が毎回違うので、「もう1回」が自然に生まれます。</p>
+                        </li>
+                        <li>
+                            <h3>直すのではなく、作り直す</h3>
+                            <p>課題がつながっていたため、1.0 の改修ではなく、世界観から作り直す判断をしました。技術も React Native・Expo・TypeScript に変えています。<span class="todo">技術を変えた理由</span></p>
+                        </li>
+                        <li>
+                            <h3>役割を分けた2体のキャラクター</h3>
+                            <p>うさぎは「世界観の顔」、新しく加えた「時計の妖精」は「タイマー機能の顔」。キャラクターごとに役割を決めて、癒やし系の UI にまとめています。</p>
+                        </li>
+                        <li>
+                            <h3>見やすさと操作感</h3>
+                            <p>スマホで見たときに情報が多くなりすぎないように整理し、ボタンやタイマーは触ったときに分かりやすい画面を目指しました。</p>
+                        </li>
+                    </ol>
+                </section>
+
+                <!-- RB-03 結果 -->
+                <section class="step" id="result" aria-labelledby="result-title">
+                    <header class="step__head">
+                        <span class="step__no">RB-03</span>
+                        <h2 id="result-title">結果</h2>
+                    </header>
+                    <div class="table-wrap">
+                        <table class="compare">
+                            <caption class="visually-hidden">Ranbit 1.0 と 2.0 の比較</caption>
+                            <thead>
+                                <tr><th scope="col"></th><th scope="col">1.0</th><th scope="col">2.0</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><th scope="row">技術</th><td>Flutter・Android Studio</td><td>React Native・Expo・TypeScript</td></tr>
+                                <tr><th scope="row">世界観</th><td>シンプル</td><td>うさぎ＋時計の妖精、癒やし系 UI</td></tr>
+                                <tr><th scope="row">状態</th><td>アプリコンテスト出展 <span class="todo">結果</span></td><td>開発中（時計の妖精を実装済み）</td></tr>
+                                <tr><th scope="row">公開</th><td>Web デモあり</td><td>ストア公開予定 <span class="todo">目標時期</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="shots">
+                        <figure class="fig">
+                            <div class="fig__frame grid-bg">
+                                <img class="phone-shot" src="../img/ranbit-old-screenshot.png" alt="Ranbit 1.0 の画面" width="379" height="811" loading="lazy">
+                            </div>
+                            <figcaption><span class="label">FIG.01</span>1.0（コンテスト出展版）</figcaption>
+                        </figure>
+                        <p class="shots__arrow" aria-hidden="true">→</p>
+                        <figure class="fig">
+                            <div class="fig__frame grid-bg">
+                                <img class="phone-shot" src="../img/ranbit-new-screenshot.png" alt="Ranbit 2.0 の画面" width="292" height="633" loading="lazy">
+                            </div>
+                            <figcaption><span class="label">FIG.02</span>2.0（開発中）</figcaption>
+                        </figure>
+                    </div>
+
+                    <details class="demo">
+                        <summary>▶ 1.0 のデモをこのページで触ってみる</summary>
+                        <iframe src="https://ranbit-project.web.app/" title="Ranbit 1.0 のデモ" loading="lazy" allow="autoplay; fullscreen" allowfullscreen></iframe>
+                    </details>
+                    <p class="note">スマートフォン向けに作っています。PC では「<a href="https://ranbit-project.web.app/" target="_blank" rel="noopener">別タブで開く</a>」からブラウザの開発者ツールでスマホ表示にすると遊びやすいです。</p>
+                </section>
+
+                <!-- RB-04 学び -->
+                <section class="step" id="learned" aria-labelledby="learned-title">
+                    <header class="step__head">
+                        <span class="step__no">RB-04</span>
+                        <h2 id="learned-title">学び</h2>
+                    </header>
+                    <ul class="learned">
+                        <li>
+                            <strong>動くだけでは、使い続けてもらえない。</strong>
+                            機能だけでなく、見た目の分かりやすさや「また使いたい」と思える体験づくりが大切だと、1.0 の制作と見直しを通して学びました。
+                        </li>
+                        <li>
+                            <strong>課題がつながっているときは、作り直すほうが早いこともある。</strong>
+                            部分的な修正を重ねる前に、全体を見直して判断するようになりました。
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- RB-05 設計資料 -->
+                <section class="step" id="design" aria-labelledby="design-title">
+                    <header class="step__head">
+                        <span class="step__no">RB-05</span>
+                        <h2 id="design-title">設計資料</h2>
+                    </header>
+
+                    <figure class="fig">
+                        <div class="fig__frame grid-bg">
+                            <svg viewBox="0 0 640 230" role="img" aria-labelledby="state-title state-desc" class="diagram">
+                                <title id="state-title">タイマーの状態遷移図</title>
+                                <desc id="state-desc">待機から開始で計測中へ。計測中はランダムな時刻で終了へ、中断で待機へ。終了からもう一度で計測中へ、閉じると待機へ戻る。</desc>
+                                <defs>
+                                    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                                        <path d="M0,0 L10,5 L0,10 z" class="d-fill"/>
+                                    </marker>
+                                </defs>
+                                <!-- 開始点 -->
+                                <circle cx="22" cy="100" r="7" class="d-fill"/>
+                                <line x1="30" y1="100" x2="68" y2="100" class="d-line" marker-end="url(#arrow)"/>
+                                <!-- 状態 -->
+                                <rect x="70" y="76" width="120" height="48" rx="6" class="d-box"/>
+                                <text x="130" y="105" class="d-text">待機</text>
+                                <rect x="260" y="76" width="140" height="48" rx="6" class="d-box d-accent"/>
+                                <text x="330" y="98" class="d-text">計測中</text>
+                                <text x="330" y="115" class="d-sub">残り時間は非表示</text>
+                                <rect x="470" y="76" width="140" height="48" rx="6" class="d-box"/>
+                                <text x="540" y="105" class="d-text">終了</text>
+                                <!-- 遷移 -->
+                                <line x1="190" y1="92" x2="258" y2="92" class="d-line" marker-end="url(#arrow)"/>
+                                <text x="224" y="84" class="d-label">開始</text>
+                                <line x1="400" y1="92" x2="468" y2="92" class="d-line d-line-accent" marker-end="url(#arrow)"/>
+                                <text x="434" y="110" class="d-label d-label-accent">ランダムな</text>
+                                <text x="434" y="124" class="d-label d-label-accent">時刻に到達</text>
+                                <path d="M330,124 C330,170 130,170 130,126" class="d-line" marker-end="url(#arrow)"/>
+                                <text x="230" y="172" class="d-label">中断</text>
+                                <path d="M540,76 C540,22 330,22 330,74" class="d-line" marker-end="url(#arrow)"/>
+                                <text x="435" y="34" class="d-label">もう一度</text>
+                                <path d="M540,124 C540,214 130,214 130,128" class="d-line" marker-end="url(#arrow)"/>
+                                <text x="335" y="210" class="d-label">閉じる</text>
+                            </svg>
+                        </div>
+                        <figcaption><span class="label">FIG.03</span>タイマーの状態遷移図 <span class="todo">2.0 の実装と合っているか確認</span></figcaption>
+                    </figure>
+
+                    <!-- ミニガント：軸は 2026-06-01 〜 2027-01-01（214日）。left・width は日数 ÷ 214 の割合 -->
+                    <figure class="fig">
+                        <div class="fig__frame">
+                            <div class="gantt" role="img" aria-label="Ranbit 2.0 の開発期間。2026年6月30日に開始し、現在も開発中。旧版の見直しは6月30日から7月6日、時計の妖精の実装は7月7日から7月13日。">
+                                <div class="gantt__axis" aria-hidden="true">
+                                    <span>06</span><span>07</span><span>08</span><span>09</span><span>10</span><span>11</span><span>12</span>
+                                </div>
+                                <div class="gantt__row">
+                                    <span class="gantt__name">旧版の見直し</span>
+                                    <span class="gantt__track"><i class="gantt__bar" style="--from: 13.6%; --len: 3.3%"></i></span>
+                                </div>
+                                <div class="gantt__row">
+                                    <span class="gantt__name">時計の妖精</span>
+                                    <span class="gantt__track"><i class="gantt__bar" style="--from: 16.8%; --len: 3.3%"></i></span>
+                                </div>
+                                <div class="gantt__row">
+                                    <span class="gantt__name">2.0 開発</span>
+                                    <span class="gantt__track"><i class="gantt__bar is-ongoing" style="--from: 13.6%; --len: 75.2%"></i></span>
+                                </div>
+                                <div class="gantt__dim" style="--from: 13.6%; --len: 75.2%">
+                                    <span class="dim">2026.06.30 ─ 開発中（約5か月）</span>
+                                </div>
+                            </div>
+                        </div>
+                        <figcaption><span class="label">FIG.04</span>2.0 の開発期間（2026年） <span class="todo">今後の予定を追加</span></figcaption>
+                    </figure>
+                </section>
+
+                <!-- RB-06 開発ログ -->
+                <section class="step" id="logs" aria-labelledby="logs-title">
+                    <header class="step__head">
+                        <span class="step__no">RB-06</span>
+                        <h2 id="logs-title">開発ログ</h2>
+                    </header>
+                    <ol class="related">
+                        <li><time datetime="2026-07-07">2026.07.07</time><a href="../log.html#clock-fairy">時計の妖精、誕生</a></li>
+                        <li><time datetime="2026-06-30">2026.06.30</time><a href="../log.html#old-ranbit">旧Ranbitを見つめ直す</a></li>
+                    </ol>
+                    <p><a class="btn" href="../log.html?project=ranbit">Ranbit のログをすべて見る</a></p>
+                </section>
+
+                <nav class="pager" aria-label="ほかの作品">
+                    <a href="index.html">← 作品一覧</a>
+                    <a href="monjan.html">モンじゃん！ →</a>
+                </nav>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-foot" id="contact">
+        <div class="wrap">
+            <div class="site-foot__grid">
+                <div>
+                    <p class="label">CONTACT</p>
+                    <h2>連絡先</h2>
+                    <p>ご質問や面談のご連絡は、メールでお気軽にどうぞ。<br>作品のコードはGitHubで公開しています。</p>
+                </div>
+                <ul class="contact-list">
+                    <li><span class="label">MAIL</span><span><a href="mailto:your-address@example.com">your-address@example.com</a> <span class="todo">メール</span></span></li>
+                    <li><span class="label">GITHUB</span><a href="https://github.com/Rikuruut" target="_blank" rel="noopener">github.com/Rikuruut</a></li>
+                </ul>
+            </div>
+            <div class="site-foot__bottom">
+                <span>&copy; 2026 HIDAKA RIKU</span>
+                <span>REV. 2026.12.08</span>
+                <button type="button" class="print-btn" data-print>印刷・PDFで保存</button>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

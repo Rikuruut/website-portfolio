@@ -1,0 +1,203 @@
+@charset "UTF-8";
+
+/* ==========================================================
+   印刷・PDF用（A4）
+   方眼・ナビ・デモなど画面向けの要素を消し、紙で読める形にする
+   ========================================================== */
+@page {
+    size: A4;
+    margin: 14mm 14mm 16mm;
+}
+
+html {
+    font-size: 10.5pt;
+}
+body {
+    background: #fff !important;
+    font-size: 10.5pt;
+    line-height: 1.7;
+    color: #000;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+
+/* 画面専用の要素 */
+.skip,
+.nav-toggle,
+.site-nav,
+.toc,
+.demo,
+.filter,
+.btn-row,
+.btn,
+.pager,
+.print-btn,
+.log-mini__more,
+.shots__arrow,
+.note {
+    display: none !important;
+}
+
+/* 方眼・影を消す */
+.grid-bg {
+    background: none !important;
+}
+.hero__block,
+.work-head .title-block {
+    box-shadow: none !important;
+}
+
+.wrap {
+    max-width: none;
+    padding: 0;
+}
+.site-head {
+    position: static;
+    border-bottom: 1px solid #000;
+    backdrop-filter: none;
+    background: none;
+}
+.site-head__inner {
+    height: auto;
+    padding-bottom: 4mm;
+}
+
+/* 余白を詰める */
+.hero__inner,
+.section,
+.page-head,
+.work-layout {
+    padding-top: 6mm !important;
+    padding-bottom: 6mm !important;
+}
+.hero__inner,
+.feature,
+.current,
+.work-head__inner,
+.about-head {
+    gap: 8mm !important;
+}
+.sec-head {
+    margin-bottom: 4mm;
+}
+.step {
+    padding-bottom: 6mm;
+}
+.work-layout {
+    display: block;
+}
+
+/* 印刷幅は画面のタブレット幅に当たるので、2列レイアウトを明示的に戻す */
+.hero__inner {
+    grid-template-columns: 1fr 1.5fr !important;
+    align-items: start !important;
+}
+.feature {
+    grid-template-columns: 1fr 52mm !important;
+}
+.current {
+    grid-template-columns: 1fr 72mm !important;
+}
+.commit {
+    min-height: 0 !important;
+}
+.commit__msg {
+    padding: 2mm 0 !important;
+}
+.feature__fig .fig__frame {
+    padding: 4mm;
+}
+.work-head__inner,
+.about-head {
+    grid-template-columns: 1fr 1fr !important;
+}
+.card-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    gap: 4mm !important;
+}
+.card {
+    padding: 4mm;
+}
+.hero__name {
+    font-size: 30pt !important;
+}
+
+/* 区切りの途中でページが割れないように */
+.title-block,
+.fig,
+.card,
+.work-card,
+.mini-work,
+.points li,
+.learned li,
+.entry,
+.study__item,
+.commit,
+.compare,
+.skills {
+    break-inside: avoid;
+}
+h1, h2, h3,
+.sec-head,
+.step__head {
+    break-after: avoid;
+}
+
+/* 図や写真を小さめに */
+.phone-shot {
+    max-width: 42mm;
+}
+.feature__fig,
+.fig {
+    max-width: 120mm;
+}
+.maker-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+}
+.maker-photo {
+    max-height: 60mm;
+}
+.entry__img {
+    max-width: 30mm;
+}
+
+/* 外部リンクは URL を書き出す（紙では押せないため） */
+a[href^="http"]::after,
+a[href^="mailto:"]::after {
+    content: " (" attr(href) ")";
+    font-family: var(--font-mono);
+    font-size: 8pt;
+    font-weight: 400;
+    color: #444;
+    word-break: break-all;
+}
+a[href^="mailto:"]::after,
+a[href="https://github.com/Rikuruut"]::after {
+    content: "";
+}
+a {
+    text-decoration: none;
+}
+
+/* トップは 1枚目＝表題欄＋代表作、2枚目＝進行中＋その他の制作、3枚目＝歩み以降
+   （main 内の section の5番目 = これまでの歩み） */
+body[data-page="home"] .section:nth-of-type(3) {
+    break-before: page;
+}
+body[data-page="home"] .section:nth-of-type(5) {
+    break-before: page;
+}
+
+/* トップの連絡先は1枚目の表題欄に載っているので、フッター側は省く */
+body[data-page="home"] .site-foot__grid {
+    display: none;
+}
+
+.site-foot {
+    margin-top: 6mm;
+    padding: 4mm 0 0;
+    break-inside: avoid;
+}
+.site-foot__bottom {
+    margin-top: 4mm;
+}
